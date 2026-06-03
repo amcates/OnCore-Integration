@@ -685,6 +685,45 @@ class Subjects extends SubjectDemographics
             $location = $response->getHeader('location');
             $parts = explode('/', end($location));
             $id = end($parts);
+
+            // Andrew search for consents
+            // Migrated Consent - Informed
+            // Need to fetch consents and consent subject
+            $consents_response = $this->getUser()->get('protocolConsents?protocolId=' . $protocolId);
+
+            if ($consents_response->getStatusCode() == 200) {
+              // we have consents, let's check for Migrated Consent - Informed
+              $consents = json_decode($consents_response->getBody(), true);
+              $index = array_search('Migrated Consent - Informed', array_column($consents, 'consentType'));
+
+              if ($index !== false) {
+                $consent = $consents[$index];
+
+                // using today as the consent date
+                $date = \date('Y-m-d', \strtotime('-2 days'));
+
+                error_log("Adding consent to subject");
+                $c_response = $this->getUser()->post('protocolSubjectConsents', ['protocolSubjectId' => $id, 'consentId' => $consent['consentId'], 'signedDate' => $date, 'status' => 'Accepted']);
+
+                if ($c_response->getStatusCode() == 201) {
+                  error_log("consent added");
+                } else {
+                  error_log(json_decode($c_response->getBody(), true));
+                  error_log("problem adding consent");
+                }
+              } else {
+                error_log("couldn't find it");
+              }
+            }
+
+            // Andrew adding ON STUDY TO SUBJECT
+            error_log("Attempting to add status");
+            error_log($id);
+
+            $date = \date('Y-m-d', \strtotime('-2 days'));
+            $put_response = $this->getUser()->put('protocolSubjectOnStudy', $id, ['protocolSubjectId' => $id, 'onStudyDate' => $date]);
+            error_log((string)$put_response->getBody());
+
             return array('status' => 'success', 'protocol_subject_id' => $id);
         } else {
             $data = json_decode($response->getBody(), true);

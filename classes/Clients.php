@@ -227,6 +227,32 @@ abstract class Clients
     }
 
     /**
+     * Global Put method
+     * @param string $path
+     * @param array $data
+     * @return \Psr\Http\Message\ResponseInterface|void
+     * @throws \Exception
+    */
+    public function put(string $path, string $id, array $data)
+    {
+        if (!$this->isDisableFunctionlity()) {
+            $jwt = $this->getAccessToken();
+            $response = $this->getGuzzleClient()->put($this->getApiURL() . $this->getApiURN() . $path . '/' . $id, [
+                'debug' => false,
+                'body' => json_encode($data),
+                'headers' => ['Authorization' => "Bearer {$jwt}", 'Content-Type' => 'application/json', 'Accept' => 'application/json'],
+            ]);
+            if (!$response->getBody()) {
+                throw new \Exception('No API Response');
+            }
+            return $response;
+        }else{
+            $string = json_encode(['data' => 'test']);
+            return new Response(400, ['Content-Type' => 'application/json'], $string);
+        }
+    }
+
+    /**
      * function will be used to generate tokens globally and for specific user.
      * @param string $clientId
      * @param string $clientSecret
