@@ -151,11 +151,12 @@ class SubjectDemographics
             if ($response->getStatusCode() < 300) {
                 $data = json_decode($response->getBody(), true);
                 if (empty($data)) {
-                    if ($subjectSource == OnCoreIntegration::ONCORE_SUBJECT_SOURCE_TYPE_ONCORE) {
-                        return $this->searchOnCoreSubjectUsingMRN($mrn, OnCoreIntegration::ONCORE_SUBJECT_SOURCE_TYPE_ONSTAGE);
-                    } else {
-                        return [];
-                    }
+                    // Andrew removed
+                    // if ($subjectSource == OnCoreIntegration::ONCORE_SUBJECT_SOURCE_TYPE_ONCORE) {
+                    //    return $this->searchOnCoreSubjectUsingMRN($mrn, OnCoreIntegration::ONCORE_SUBJECT_SOURCE_TYPE_ONSTAGE);
+                    //} else {
+                    return [];
+                    //}
                 } else {
                     return $data[0];
                 }
