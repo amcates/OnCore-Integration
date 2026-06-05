@@ -136,6 +136,18 @@
       "name": "If checked a daily cronjob will will pull new OnCore Subjects and create REDCap records for these subjects.",
       "required": false,
       "type": "checkbox"
+    },
+    {
+      "key": "enable-auto-subject-consent",
+      "name": "If checked OnCore Subjects will automatically be consented. <b>Specify consent to use below</b> <i>(Consent description is used to match)</i>.", 
+      "required": false,
+      "type": "checkbox"
+    },
+    {
+      "key": "oncore-consent-description",
+      "name": "Description in OnCore of the consent to apply to users if auto consent is enabled above.",
+      "required": false,
+      "type": "text"
     }
   ],
   "system-settings": [

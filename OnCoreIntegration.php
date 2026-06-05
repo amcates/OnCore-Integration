@@ -72,6 +72,9 @@ class OnCoreIntegration extends \ExternalModules\AbstractExternalModule
 
     const ONCORE_SUBJECT_SOURCE_TYPE_ONSTAGE = 'Onstage';
 
+    const ONCORE_AUTO_SUBJECT_CONSENT = 'enable-auto-subject-consent';
+    const ONCORE_CONSENT_DESCRIPTION = 'oncore-consent-description';
+
     const SUBJECTS_MYSQL_LOCK = 'SUBJECTS_LOCK';
 
     public static $ONCORE_DEMOGRAPHICS_FIELDS = array(

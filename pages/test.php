@@ -5,17 +5,21 @@ namespace Stanford\OnCoreIntegration;
 use GuzzleHttp\Exception\GuzzleException;
 
 /** @var \Stanford\OnCoreIntegration\OnCoreIntegration $module */
-
-try {
-    $module->onCoreAutoPullCron();
-} catch (GuzzleException $e) {
-    $response = $e->getResponse();
-    $responseBodyAsString = json_decode($response->getBody()->getContents(), true);
-    echo($responseBodyAsString['message']);
-} catch (\Exception $e) {
-    Entities::createException($e->getMessage());
-    echo $e->getMessage();
-}
+//if ($module->getProjectSetting(OnCoreIntegration::ONCORE_AUTO_SUBJECT_CONSENT)) {
+//  echo "enabled";
+//}
+$module->initiateProtocol();
+echo \ExternalModules\ExternalModules::getProjectSetting($module->getPREFIX(), $module->getProjectId(), OnCoreIntegration::ONCORE_AUTO_SUBJECT_CONSENT);
+//try {
+//    $module->onCoreAutoPullCron();
+//} catch (GuzzleException $e) {
+//    $response = $e->getResponse();
+//    $responseBodyAsString = json_decode($response->getBody()->getContents(), true);
+//    echo($responseBodyAsString['message']);
+//} catch (\Exception $e) {
+//    Entities::createException($e->getMessage());
+//    echo $e->getMessage();
+//}
 //$user = $module->framework->getUser();
 //$admin = $module->getUsers()->getOnCoreAdmin($user->getUsername());
 //if (!$admin) {

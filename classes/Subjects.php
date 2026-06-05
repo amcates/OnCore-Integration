@@ -689,6 +689,10 @@ class Subjects extends SubjectDemographics
             // Andrew search for consents
             // Migrated Consent - Informed
             // Need to fetch consents and consent subject
+
+            error_log('#############');
+            error_log(\ExternalModules\ExternalModules::getProjectSetting($this->getUser()->getPREFIX(), $this->getUser()->getProjectId(), OnCoreIntegration::ONCORE_AUTO_SUBJECT_CONSENT));
+            error_log('#############');
             $consents_response = $this->getUser()->get('protocolConsents?protocolId=' . $protocolId);
 
             if ($consents_response->getStatusCode() == 200) {
